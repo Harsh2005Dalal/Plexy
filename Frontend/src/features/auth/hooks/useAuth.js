@@ -11,7 +11,7 @@ export function useAuth(){
             dispatch(setLoading(true));
             const data = await register({username, email, password});
         }catch(err){
-            dispatch(setError(err.response?.data?.message) || "Registeration Failed");
+            dispatch(setError(err.response?.data?.message  || "Registeration Failed"));
         }finally{
             dispatch(setLoading(false));
         }
@@ -23,7 +23,7 @@ export function useAuth(){
             const data = await login({email, password});
             dispatch(setUser(data.user));
         }catch(err){
-            dispatch(setError(err.response?.data?.message) || "Login Failed")
+            dispatch(setError(err.response?.data?.message  || "Login Failed"))
         }finally{
             dispatch(setLoading(false));
         }

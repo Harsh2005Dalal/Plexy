@@ -133,7 +133,7 @@ async function loginController(req, res) {
 async function getMeController(req, res){
     const userId = req.user.id;
 
-    const user = await userModel.findOne({userId});
+    const user = await userModel.findOne({_id: userId});
 
     if(!user){
         return res.status(404).json({

@@ -1,10 +1,19 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { useAuth } from '../hooks/useAuth'
+import { useSelector } from 'react-redux'
+import { Navigate } from 'react-router'
 
 const Login = () => {
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
+
+    const user = useSelector(state => state.auth.user);
+    const loading = useSelector(state => state.auth.loading);
+
+    // const authState = useSelector(state => state.auth);
+
+    // console.log("Auth State:", authState);
 
     const navigate = useNavigate();
     const { handleLogin } = useAuth();
@@ -13,6 +22,10 @@ const Login = () => {
         e.preventDefault();
         await handleLogin({email, password});
         navigate("/");
+    }
+
+    if(!loading && user){
+        return <Navigate to="/" replace />
     }
 
     return (

@@ -1,14 +1,23 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
+import { useSelector } from 'react-redux'
+import { Navigate } from 'react-router'
 
 const Register = () => {
     const [username, setUsername] = useState('')
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
 
+    const user = useSelector(state => state.auth.user);
+    const loading = useSelector(state => state.auth.loading);
+
     const handleSubmit = (e) => {
         e.preventDefault()
         console.log({ username, email, password })
+    }
+
+    if(!loading && user){
+        return <Navigate to="/" replace/>
     }
 
     return (
