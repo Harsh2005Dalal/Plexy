@@ -10,6 +10,6 @@ chatRouter.get("/", authUserMiddleware, chatController.getChatsController);
 
 chatRouter.get("/:chatId/messages", authUserMiddleware, chatController.getMessagesController);
 
-chatRouter.get("/delete/:chatId", authUserMiddleware, chatController.deleteChatController);
+chatRouter.delete("/delete/:chatId", authUserMiddleware, chatController.deleteChatController);
 
 export default chatRouter;
