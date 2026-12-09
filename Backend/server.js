@@ -9,6 +9,6 @@ const httpServer = http.createServer(app);
 initSocket(httpServer);
 connectToDB();
 
-httpServer.listen(3000, ()=>{
+app.listen(3000, ()=>{
     console.log("Server is running at 3000");
 })
